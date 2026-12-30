@@ -1038,6 +1038,7 @@
 - [EDAS / Error Diversity Advantage Shaping](https://arxiv.org/abs/2605.17333)：把 RLVR group rollout 内部错误答案的多样性作为训练信号。核心思想是更强惩罚占主导的重复错误，同时保留少见探索性错误，避免把所有错误 rollout 都压成同一个二值惩罚而导致错误固化。
 - [Hidden-Align](https://arxiv.org/abs/2606.03234)：为 RLVR 推理加入 hidden-state alignment 辅助损失。核心思想是在 answer-anchor token 对齐正确 rollouts，使不同有效推理路径共享更强的“正确决策”表示，并且不增加推理成本。
 - [ReSum: Synergizing LLM Reasoning and Summarization with Reinforcement Learning](https://arxiv.org/abs/2606.13316)：提出 ReSum，让 LLM 在 RLVR 中通过自我摘要压缩和组织长推理轨迹，降低长程推理的上下文压力。
+- [Tail-Likelihood Reinforcement Learning](https://arxiv.org/abs/2609.02987)：提出 TailRL，优化奖励分布的上尾而非均值。核心思想是最大化策略超过随机奖励阈值的对数概率，所得梯度是 Best-of-k 梯度的混合，会给稀有的高奖励 rollout 更大权重；只需修改 GRPO 或 RLOO 的 advantage，并在二值奖励下退化为 MaxRL。
 - [ReaLiC: Reward-Aligned Latent Reasoning for Conversational Query Rewriting](https://doi.org/10.1016/j.inffus.2026.104409)：为会话查询改写定义结构化推理策略，并把策略级 rationale 与改写结果联合生成，再用检索效果和推理-上下文一致性奖励在 QReCC 与 TopiOCQA 上对齐。
 - [Causal Effect Estimation under Network Interference with State Space Models](https://doi.org/10.1109/icassp55912.2026.11462105)：提出 MCINet，将多跳干扰建模与 Mamba 式状态空间模型结合，用于社交网络邻域中的因果效应估计。
 - [Crash root-cause identification via trace-rewarded causation chain reasoning large language model](https://doi.org/10.1016/j.aap.2026.108586)：基于 DeepSeek-R1-Distill-Qwen 构建事故根因推理模型，用事故类型、实体、行为和根因对齐 trace reward，经 MCTS 扩展因果链并用 GRPO 训练，在 MM-AU 上识别事故形成根因。
